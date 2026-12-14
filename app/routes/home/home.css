@@ -1,0 +1,8 @@
+body {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    margin-inline: 10%;
+    grid-template-columns: repeat(3, auto);
+    gap: 10px
+}
