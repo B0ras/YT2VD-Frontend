@@ -1,4 +1,5 @@
 .video-container {
+    position: relative;
     background-color: cyan;
     border-radius: 10px;
     padding: 10px;
@@ -24,4 +25,17 @@ text {
 
 h1 {
     font-size: 2rem;
+}
+
+.delete-button {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    z-index: 1;
+    background-color: red;
+    border-radius: 100%;
+    width: min-content;
+    aspect-ratio: 1;
+    padding: 5px;
+    cursor: pointer;
 }

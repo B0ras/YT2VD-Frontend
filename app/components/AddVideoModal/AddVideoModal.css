@@ -1,0 +1,197 @@
+.add-video-modal {
+    position: absolute;
+    align-self: center;
+    justify-self: center;
+    width: 30%;
+    height: 25%;
+    background-color: grey;
+    border-radius: 20px;
+    z-index: 100;
+}
+
+.add-video-modal.hidden {
+    display: none;
+}
+
+.add-video-modal.hide {
+    animation: fade-out 1s forwards;
+}
+
+.add-video-modal.shown {
+    animation: fade-in 1s forwards;
+}
+
+.add-video-modal .container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding-inline: 20px;
+    padding-top: 10px;
+}
+
+.add-video-modal .container h1 {
+    text-align: center;
+    width: 100%;
+}
+
+.add-video-modal .content-window {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.add-video-modal .choice-panel {
+    height: 100%;
+}
+
+.add-video-modal .button-container {
+    display: flex;
+    margin-top: 20px;
+    gap: 10px;
+    min-height: 40%;
+}
+
+.add-video-modal .button-container button {
+    flex: 1;
+    background-color: lightblue;
+    border-radius: 20px;
+}
+
+.add-video-modal .form-panel {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    padding: 36px 0 0;
+    box-sizing: border-box;
+    height: fit-content;
+}
+
+.add-video-modal .form-panel input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px;
+    border: 0;
+    border-radius: 8px;
+}
+
+.add-video-modal .back-button {
+    position: absolute;
+    top: 0;
+    padding: 8px 14px;
+}
+
+.add-video-modal .back-left {
+    left: 0;
+}
+
+.add-video-modal .back-right {
+    right: 0;
+}
+
+.add-video-modal .enter-left {
+    animation: enter-left 350ms ease-out both;
+}
+
+.add-video-modal .enter-right {
+    animation: enter-right 350ms ease-out both;
+}
+
+.add-video-modal .exit-left {
+    animation: exit-left 350ms ease-out both;
+}
+
+.add-video-modal .exit-right {
+    animation: exit-right 350ms ease-out both;
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        
+    }
+    to {
+        opacity: 1;
+        height: 50%;
+        width: 60%;
+    
+    }
+}
+
+@keyframes fade-out {
+    from {
+        opacity: 1;
+        height: 50%;
+        width: 60%;
+    }
+    to {
+        opacity: 0;
+        height: 25%;
+        width: 30%;
+    }
+}
+
+
+@keyframes enter-left {
+    from {
+        transform: translateX(100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+@keyframes enter-right {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+@keyframes exit-left {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+@keyframes exit-right {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(100%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .add-video-modal.shown,
+    .add-video-modal .enter-left,
+    .add-video-modal .enter-right,
+    .add-video-modal .exit-left,
+    .add-video-modal .exit-right {
+        animation-duration: 1ms;
+    }
+}
+
+
+.close-button {
+    position: absolute;
+    top:0;
+    right:0;
+    margin: 24px;
+}
+
+.submit-button {
+    padding: 12px;
+    width: 100%;
+    background-color: cyan;
+    border-radius: 10px;
+}

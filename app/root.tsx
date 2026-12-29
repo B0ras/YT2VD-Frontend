@@ -9,6 +9,10 @@ import {
 
 import type { Route } from "./+types/root";
 import "./app.css";
+import { ReactKeycloakProvider } from "@react-keycloak/web";
+import keycloak from "./utils/keycloak";
+
+
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -29,7 +33,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
-  return <Outlet />;
+  return (
+    <ReactKeycloakProvider
+      authClient={keycloak}
+      initOptions={{ onLoad: "login-required", flow: "standard", pkceMethod: "S256" }}
+    >
+      <Outlet />
+    </ReactKeycloakProvider>
+  );
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {

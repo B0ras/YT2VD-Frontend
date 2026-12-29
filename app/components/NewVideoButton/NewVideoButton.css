@@ -1,0 +1,13 @@
+button.new-video-button {
+    border-radius: 1000px;
+    z-index: 2;
+    position: absolute;
+    bottom:0;
+    right:0;
+    background-color: orange;
+    margin-right: 25px;
+    margin-bottom: 25px;
+    padding: 10px;
+    aspect-ratio: 1;
+    min-width: 50px;
+}
