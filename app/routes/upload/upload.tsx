@@ -9,7 +9,7 @@ export default function Upload(){
         event.preventDefault()
 
         try {
-            await axios.post("http://localhost:8000/upload", new FormData(event.currentTarget))
+            await axios.post(import.meta.env.VITE_API_URL + "/upload", new FormData(event.currentTarget))
             setUploadMessage("Video uploaded successfully.")
         } catch (error) {
             setUploadMessage(
@@ -22,7 +22,7 @@ export default function Upload(){
 
     return(
         <>
-            <form action="http://localhost:8000" method="POST">
+            <form action={import.meta.env.VITE_API_URL + "/upload"} method="POST">
                 <label htmlFor="yt-url">YT URL</label>
                 <input id="yt-url" type="text"/>
                 <button type="submit">Download</button>
