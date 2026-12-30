@@ -55,7 +55,6 @@ export default function VideoContainer({description, title, thumbnail, etag, onD
             <button className="delete-button" onClick={deleteVideo}>Del</button>
             <img className="video-player" src={thumbnail}/>
             <h1>{removeExtension(title)}</h1>
-            <text>{description}</text>
             <a href={`/video/${encodeURIComponent(etag)}`}>See more...</a>
             <div className="hidden">{etag}</div>
             {deleteError && <p role="alert">{deleteError}</p>}
