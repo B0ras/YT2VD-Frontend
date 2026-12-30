@@ -54,8 +54,13 @@
 
 .add-video-modal .button-container button {
     flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
     background-color: lightblue;
     border-radius: 20px;
+    flex-direction: column;
 }
 
 .add-video-modal .form-panel {
@@ -86,10 +91,14 @@
 
 .add-video-modal .back-left {
     left: 0;
+    margin-left: 10px
+
 }
 
 .add-video-modal .back-right {
     right: 0;
+    margin-right: 10px
+
 }
 
 .add-video-modal .enter-left {
@@ -194,4 +203,13 @@
     width: 100%;
     background-color: cyan;
     border-radius: 10px;
+}
+
+.add-video-modal .button-container img {
+    display: block;
+    width: 1.75rem;
+    height: 1.75rem;
+    flex: 0 0 auto;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
 }

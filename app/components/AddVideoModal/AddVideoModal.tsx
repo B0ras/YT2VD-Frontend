@@ -59,8 +59,8 @@ export default function AddVideoModal(props: Props) {
                             onAnimationEnd={(event) => handleAnimationEnd(event, "choices")}
                         >
                             <div className="button-container">
-                                <button onClick={() => chooseSource("upload")}>Upload</button>
-                                <button onClick={() => chooseSource("youtube")}>YT</button>
+                                <button onClick={() => chooseSource("upload")}>Upload <img src="/video.svg" alt="" /></button>
+                                <button onClick={() => chooseSource("youtube")}>YT <img src="/yt.svg" alt="" /></button>
                             </div>
                         </div>
                     )}
@@ -82,6 +82,7 @@ export default function AddVideoModal(props: Props) {
                             >
                                 Back
                             </button>
+
                         </div>
                     )}
                 </div>
