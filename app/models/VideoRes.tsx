@@ -3,4 +3,5 @@ export interface VideoRes {
     description: string;
     thumbnail_url: string;
     etag: string;
+    video_url: string;
 }
