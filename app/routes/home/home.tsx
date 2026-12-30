@@ -110,8 +110,8 @@ export default function Home() {
         document.body.appendChild(overlay)
         const modal = document.getElementsByClassName("add-video-modal")[0]
         modal.classList.remove("hidden")
-        modal.classList.add("shown")
-        
+        modal.classList.remove("hide")
+        modal.classList.add("shown")  
     }
     
         return(

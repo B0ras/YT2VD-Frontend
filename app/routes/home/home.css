@@ -1,23 +1,380 @@
 body {
+    box-sizing: border-box;
     display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    align-content: start;
+    gap: 1.25rem;
+    min-height: 100vh;
     margin: 0;
-    padding: 0;
-    margin-inline: 10%;
-    grid-template-columns: repeat(3, auto);
-    gap: 10px
+    padding: clamp(1.5rem, 5vw, 4rem) clamp(1rem, 6vw, 5rem);
+    color: #f3f4f6;
+    background:
+        radial-gradient(ellipse at 15% 0%, rgb(79 70 229 / 24%), transparent 42rem),
+        radial-gradient(ellipse at 100% 80%, rgb(14 165 233 / 12%), transparent 38rem),
+        #090b12;
 }
 
-.overlay {
-    width: stretch;
-    height: stretch;
-    background-color: black;
-    opacity: 0.6;
+body::before {
+    grid-column: 1 / -1;
+    align-self: end;
+    content: "Your video library";
+    margin-bottom: 0.25rem;
+    color: #fff;
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    font-weight: 750;
+    line-height: 1.1;
+    letter-spacing: -0.045em;
+}
+
+.video-container {
+    position: relative;
+    min-width: 0;
+    padding: 0 0 1.25rem;
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 9%);
+    border-radius: 1.1rem;
+    background: rgb(19 22 33 / 88%);
+    box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 18%);
+    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.video-container:hover {
+    transform: translateY(-0.25rem);
+    border-color: rgb(167 139 250 / 40%);
+    box-shadow: 0 1.25rem 3rem rgb(0 0 0 / 30%);
+}
+
+.video-container .video-player {
+    display: block;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    object-fit: cover;
+    background: #171a25;
+}
+
+.video-container h1 {
+    margin: 1rem 1rem 0.7rem;
+    overflow: hidden;
+    color: #f9fafb;
+    font-size: 1.05rem;
+    font-weight: 650;
+    line-height: 1.45;
+    letter-spacing: -0.015em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.video-container > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-inline: 1rem;
+    color: #c4b5fd;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 160ms ease;
+}
+
+.video-container > a::after {
+    content: "\2192";
+    transition: transform 160ms ease;
+}
+
+.video-container > a:hover {
+    color: #fff;
+}
+
+.video-container > a:hover::after {
+    transform: translateX(0.2rem);
+}
+
+.video-container .delete-button {
     position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    bottom: auto;
+    z-index: 1;
+    display: grid;
+    width: 2.4rem;
+    min-width: 2.4rem;
+    aspect-ratio: 1;
+    place-items: center;
+    padding: 0;
+    border: 1px solid rgb(255 255 255 / 20%);
+    border-radius: 50%;
+    color: #fff;
+    background: rgb(9 11 18 / 72%);
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: background 160ms ease, transform 160ms ease;
+}
+
+.video-container .delete-button:hover {
+    transform: scale(1.06);
+    background: #dc2626;
+}
+
+.video-container [role="alert"],
+body > p[role="alert"] {
+    color: #fca5a5;
+}
+
+.video-container.skeleton {
+    padding-bottom: 1.25rem;
+}
+
+.video-container.skeleton .video-player,
+.video-container.skeleton h1,
+.video-container.skeleton text {
+    background-image: linear-gradient(
+        90deg,
+        #202434 25%,
+        #30374b 50%,
+        #202434 75%
+    );
+}
+
+body > div:not(.video-container):not(.add-video-modal):not(.overlay) {
+    grid-column: 1 / -1;
+    align-self: start;
+    padding: 2rem;
+    border: 1px solid rgb(255 255 255 / 9%);
+    border-radius: 1rem;
+    color: #c4c8d4;
+    background: rgb(19 22 33 / 75%);
+    text-align: center;
+}
+
+button.new-video-button {
+    position: fixed;
+    right: clamp(1.25rem, 4vw, 2.5rem);
+    bottom: clamp(1.25rem, 4vw, 2.5rem);
+    z-index: 40;
+    display: grid;
+    width: 3.75rem;
+    min-width: 3.75rem;
+    aspect-ratio: 1;
+    place-items: center;
+    margin: 0;
+    padding: 0 0 0.2rem;
+    border: 1px solid rgb(255 255 255 / 22%);
+    border-radius: 50%;
+    color: #fff;
+    background: linear-gradient(135deg, #8b5cf6, #6366f1);
+    box-shadow: 0 0.75rem 2rem rgb(99 102 241 / 40%);
+    font-size: 0;
+    font-weight: 400;
+    line-height: 1;
+    cursor: pointer;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+button.new-video-button::before {
+    content: "+";
+    font-size: 2rem;
+}
+
+button.new-video-button:hover {
+    transform: translateY(-0.2rem) scale(1.04);
+    box-shadow: 0 1rem 2.5rem rgb(99 102 241 / 55%);
 }
 
 .test {
-    background-color: blue;
-    position: absolute;
-    top:0;
-    right:0;
+    position: fixed;
+    top: 1.25rem;
+    right: clamp(1rem, 4vw, 2.5rem);
+    z-index: 10;
+    padding: 0.65rem 1rem;
+    border: 1px solid rgb(255 255 255 / 14%);
+    border-radius: 999px;
+    color: #e5e7eb;
+    background: rgb(19 22 33 / 85%);
+    font-size: 0.8rem;
+    font-weight: 650;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+    transition: border-color 160ms ease, background 160ms ease;
+}
+
+.test:hover {
+    border-color: rgb(167 139 250 / 55%);
+    background: #1c2030;
+}
+
+.overlay {
+    position: fixed;
+    z-index: 50;
+    inset: 0;
+    background: rgb(3 5 12 / 74%);
+    backdrop-filter: blur(8px);
+}
+
+.add-video-modal.add-video-modal {
+    position: fixed;
+    inset: 50% auto auto 50%;
+    z-index: 60;
+    box-sizing: border-box;
+    width: min(36rem, calc(100vw - 2rem));
+    height: min(26rem, calc(100dvh - 2rem));
+    padding: 1.5rem;
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 12%);
+    border-radius: 1.4rem;
+    color: #f3f4f6;
+    background: #131621;
+    box-shadow: 0 2rem 6rem rgb(0 0 0 / 50%);
+    transform: translate(-50%, -50%);
+}
+
+.add-video-modal.add-video-modal.shown {
+    animation: home-modal-in 220ms ease-out both;
+}
+
+.add-video-modal.add-video-modal.hide {
+    animation: home-modal-out 180ms ease-in both;
+}
+
+.add-video-modal .container {
+    box-sizing: border-box;
+    height: 100%;
+    padding: 0;
+}
+
+.add-video-modal .container h1 {
+    margin: 0 2.5rem 1rem;
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.add-video-modal .button-container {
+    gap: 1rem;
+    min-height: 0;
+    margin-top: 0;
+}
+
+.add-video-modal .button-container button,
+.add-video-modal .back-button,
+.add-video-modal .close-button {
+    border: 1px solid rgb(255 255 255 / 12%);
+    color: #f3f4f6;
+    background: #202536;
+    cursor: pointer;
+    transition: border-color 160ms ease, background 160ms ease;
+}
+
+.add-video-modal .button-container button {
+    min-height: 7rem;
+    border-radius: 1rem;
+    font-size: 1.1rem;
+    font-weight: 650;
+}
+
+.add-video-modal .button-container button:hover,
+.add-video-modal .back-button:hover,
+.add-video-modal .close-button:hover {
+    border-color: rgb(167 139 250 / 55%);
+    background: #2a3044;
+}
+
+.add-video-modal .back-button {
+    top: 0.25rem;
+    padding: 0.55rem 0.9rem;
+    border-radius: 999px;
+}
+
+.add-video-modal .close-button {
+    top: 1rem;
+    right: 1rem;
+    display: grid;
+    width: 2rem;
+    aspect-ratio: 1;
+    place-items: center;
+    margin: 0;
+    border-radius: 50%;
+}
+
+.add-video-modal .form-panel {
+    gap: 0.75rem;
+    padding: 3rem 0 0;
+}
+
+.add-video-modal .form-panel input {
+    border: 1px solid rgb(255 255 255 / 12%);
+    color: #f9fafb;
+    background: #0d1019;
+}
+
+.add-video-modal .form-panel input:focus {
+    outline: 2px solid #8b5cf6;
+    outline-offset: 1px;
+}
+
+.add-video-modal .submit-button {
+    border: 0;
+    border-radius: 0.75rem;
+    color: #fff;
+    background: linear-gradient(135deg, #8b5cf6, #6366f1);
+    font-weight: 650;
+    cursor: pointer;
+}
+
+@keyframes home-modal-in {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -48%) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+@keyframes home-modal-out {
+    from {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: translate(-50%, -48%) scale(0.97);
+    }
+}
+
+@media (max-width: 640px) {
+    body {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+        padding-top: 5rem;
+    }
+
+    .add-video-modal.add-video-modal {
+        padding: 1rem;
+    }
+
+    .add-video-modal .button-container button {
+        min-height: 5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .video-container,
+    .video-container > a,
+    .video-container > a::after,
+    .video-container .delete-button,
+    button.new-video-button,
+    .test,
+    .add-video-modal.add-video-modal.shown,
+    .add-video-modal.add-video-modal.hide,
+    .add-video-modal .button-container button,
+    .add-video-modal .back-button,
+    .add-video-modal .close-button {
+        animation-duration: 1ms;
+        transition-duration: 1ms;
+    }
 }
