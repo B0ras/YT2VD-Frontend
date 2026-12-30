@@ -1,11 +1,20 @@
 import { useKeycloak } from "@react-keycloak/web";
 import axios from "axios";
 import { useEffect, useState } from "react";
+import { Link } from "react-router";
 import type { Route } from "./+types/video";
 import type { VideoRes } from "~/models/VideoRes";
+import "./video.css";
+import Markdown from 'react-markdown'
 
 export function loader({params}: Route.LoaderArgs) {
     return { videoTag: params.videoTag };
+}
+
+function removeExtension(title: string) {
+    const split = title.split('.')
+    split.pop()
+    return split.join(".")
 }
 
 export default function Video({loaderData}: Route.ComponentProps) {
@@ -61,15 +70,34 @@ export default function Video({loaderData}: Route.ComponentProps) {
         };
     }, [initialized, keycloak, loaderData]);
 
-    if (loading) return <p>Loading video...</p>;
-    if (error) return <p role="alert">{error}</p>;
+    const backLink = <Link className="video-back-link" to="/">Back to videos</Link>;
 
-    const {object_name, description, thumbnail_url} = video!
+    if (loading) {
+        return (
+            <main className="video-page-state">
+                {backLink}
+                <p>Loading video...</p>
+            </main>
+        );
+    }
+    if (error) {
+        return (
+            <main className="video-page-state">
+                {backLink}
+                <p role="alert">{error}</p>
+            </main>
+        );
+    }
+
+    const {object_name, description, thumbnail_url, video_url} = video!
     return (
-        <div className="container">
-            <img src={thumbnail_url}/>
-            <h1>{object_name}</h1>
-            <div>{description}</div>
-        </div>
+        <main className="container">
+            {backLink}
+            <video src={video_url} controls></video>
+            <h1>{removeExtension(object_name)}</h1>
+            <div className="description">
+                <Markdown>{description}</Markdown>
+            </div>
+        </main>
     );
 }
