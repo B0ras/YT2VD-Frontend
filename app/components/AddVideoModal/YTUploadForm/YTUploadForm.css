@@ -1,0 +1,11 @@
+.form-panel form *{
+    margin-top: 1rem;
+}
+
+form {
+    margin-top: 1rem;
+}
+
+form {
+    padding-inline: 10px;
+}
