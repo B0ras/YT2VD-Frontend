@@ -1,87 +1,64 @@
-# Welcome to React Router!
+# YT2VD Frontend
 
-A modern, production-ready template for building full-stack React applications using React Router.
+The YT2VD web application lets users sign in with Keycloak, upload video files
+or download videos from YouTube, and browse, play, and delete their videos.
+The frontend is built with React, TypeScript, and React Router.
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/remix-run/react-router-templates/tree/main/default)
+## Requirements
 
-## Features
+- Node.js 24 (the version used by the Dockerfile)
+- A running YT2VD backend
+- A Keycloak realm and public client configured for this application
 
-- 🚀 Server-side rendering
-- ⚡️ Hot Module Replacement (HMR)
-- 📦 Asset bundling and optimization
-- 🔄 Data loading and mutations
-- 🔒 TypeScript by default
-- 🎉 TailwindCSS for styling
-- 📖 [React Router docs](https://reactrouter.com/)
+## Local development
 
-## Getting Started
+Install dependencies and create a local environment file:
 
-### Installation
-
-Install the dependencies:
-
-```bash
-npm install
+```sh
+npm ci
+cp .env.example .env
 ```
 
-### Development
+Set the values in `.env` for your local backend and Keycloak instance:
 
-Start the development server with HMR:
+| Variable | Purpose |
+| --- | --- |
+| `VITE_API_URL` | Backend base URL, such as `http://localhost:8000` |
+| `VITE_KEYCLOAK_URL` | Keycloak base URL, such as `http://localhost:8080` |
+| `VITE_KEYCLOAK_REALM` | Keycloak realm name |
+| `VITE_KEYCLOAK_CLIENT_ID` | Keycloak browser client ID |
 
-```bash
+Start the development server:
+
+```sh
 npm run dev
 ```
 
-Your application will be available at `http://localhost:5173`.
+The app is available at `http://localhost:5173`.
 
-## Building for Production
+## Build and checks
 
-Create a production build:
-
-```bash
+```sh
 npm run build
+npm run typecheck
 ```
 
-## Deployment
+## Docker
 
-### Docker Deployment
+The Vite variables are embedded in the frontend bundle during the Docker build.
+Pass the Keycloak and API settings as build arguments; setting them only as
+container runtime environment variables does not change an existing bundle.
 
-To build and run using Docker:
-
-```bash
-docker build -t my-app .
-
-# Run the container
-docker run -p 3000:3000 my-app
+```sh
+docker build \
+  --build-arg VITE_API_URL=/api \
+  --build-arg VITE_KEYCLOAK_URL=https://keycloak.example.com \
+  --build-arg VITE_KEYCLOAK_REALM=DEV \
+  --build-arg VITE_KEYCLOAK_CLIENT_ID=frontend \
+  -t yt2vd-frontend:latest .
 ```
 
-The containerized application can be deployed to any platform that supports Docker, including:
-
-- AWS ECS
-- Google Cloud Run
-- Azure Container Apps
-- Digital Ocean App Platform
-- Fly.io
-- Railway
-
-### DIY Deployment
-
-If you're familiar with deploying Node applications, the built-in app server is production-ready.
-
-Make sure to deploy the output of `npm run build`
-
-```
-├── package.json
-├── package-lock.json (or pnpm-lock.yaml, or bun.lockb)
-├── build/
-│   ├── client/    # Static assets
-│   └── server/    # Server-side code
-```
-
-## Styling
-
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
-
----
-
-Built with ❤️ using React Router.
+The image runs the production React Router server on port `3000`. To update a
+production deployment that pulls a registry image, build and push the image
+with the tag used by that deployment, then pull and recreate the frontend
+service there.
